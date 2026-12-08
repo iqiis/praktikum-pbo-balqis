@@ -1,0 +1,34 @@
+<%@page import="classes.JDBC, java.sql.ResultSet"%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Barang</title>
+</head>
+<body>
+    <h2>Edit Barang</h2>
+    <%
+        String id = "";
+        String nama = "";
+        JDBC db = new JDBC();
+        if (db.isConnected) {
+            id = request.getParameter("id");
+            ResultSet rs = db.getData("select * from barang where id_barang = '" + id + "'");
+            if (rs != null && rs.next()) {
+                nama = rs.getString("nama");
+            }
+            if (rs != null) {
+                rs.close();
+            }
+            db.disconnect();
+        } else {
+            out.print(db.message + "<br />");
+        }
+    %>
+    <form method="post" action="BarangServlet?m=upd&id=<%=id%>">
+        Nama Barang: <input type="text" name="nama" value="<%=nama%>" required /><br /><br />
+        <input type="submit" value="Edit" />
+    </form>
+</body>
+</html>
